@@ -543,7 +543,19 @@ void Rebase::startProcess(const QStringList &argv, bool pty, const QString &labe
         // hurubase prompts on /dev/tty, which only exists when it HAS one. script
         // gives it a pty and forwards our stdin, so its own questions reach the
         // console and the answer goes back exactly as if typed.
-        m_run->setProgram(QStringLiteral("script"));
+        const QString script = QStandardPaths::findExecutable(QStringLiteral("script"));
+        if (script.isEmpty()) {
+            m_run->deleteLater();
+            m_run = nullptr;
+            appendOutput(tr("script(1) is missing (util-linux): hurubase cannot get a "
+                            "terminal, so its questions would never reach the window."));
+            m_outputIsError = true;
+            m_lastExit = -1;
+            emit outputChanged();
+            emit finished(false);
+            return;
+        }
+        m_run->setProgram(script);
         m_run->setArguments({QStringLiteral("-q"), QStringLiteral("-f"), QStringLiteral("-e"),
                              QStringLiteral("-c"), joinForShell(argv), QStringLiteral("/dev/null")});
     } else {

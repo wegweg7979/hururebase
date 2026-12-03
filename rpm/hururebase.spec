@@ -12,7 +12,7 @@
 %global debug_package %{nil}
 
 Name:           hururebase
-Version:        0.1.1
+Version:        0.1.2
 Release:        1%{?dist}
 Summary:        Plan and run hurubase rebases in a window
 
@@ -29,8 +29,12 @@ BuildRequires:  make
 BuildRequires:  desktop-file-utils
 BuildRequires:  qt6-qtbase-devel
 BuildRequires:  qt6-qtdeclarative-devel
+# The test drives a real pty, which means util-linux's script(1). A minimal mock
+# buildroot does not carry it, so the first COPR attempt failed in %check.
+BuildRequires:  util-linux
 
 Requires:       rpm-ostree
+Requires:       util-linux
 Requires:       qt6-qtbase
 Requires:       qt6-qtdeclarative
 Requires:       qt6-qtwayland
@@ -71,6 +75,12 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/hururebase.desktop
 %{_datadir}/applications/hururebase.desktop
 
 %changelog
+* Thu Dec 03 2026 wegweg7979 <diode-crumb-0h@icloud.com> - 0.1.2-1
+- script(1) is a runtime requirement and a build requirement: the pty is what makes
+  hurubase's prompts answerable in the window, and a minimal mock buildroot does not
+  carry util-linux, which is how %check failed the second COPR build. The test now
+  skips with a message instead of failing when script(1) is absent, and the window
+  says so when a run cannot get a pty.
 * Thu Dec 03 2026 wegweg7979 <diode-crumb-0h@icloud.com> - 0.1.1-1
 - The test binary is headless by ctest property (QT_QPA_PLATFORM=offscreen), not by
   whoever runs it. Without that, %check aborted in mock where no platform plugin

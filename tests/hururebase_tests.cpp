@@ -4,6 +4,11 @@
 
 #include <QtTest>
 
+#include <QDir>
+#include <QFile>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+
 #include "hurubase.h"
 
 class HururebaseTests : public QObject
@@ -151,6 +156,11 @@ void HururebaseTests::ansiIsStripped()
 // [y/N] reaching the console, the answer going back, and the exit code.
 void HururebaseTests::runUnderAPtyAnswersItsOwnPrompt()
 {
+    // The pty comes from util-linux; a minimal buildroot does not carry it, and a
+    // missing script(1) is a reason to say so, not to report a broken app.
+    if (QStandardPaths::findExecutable(QStringLiteral("script")).isEmpty())
+        QSKIP("util-linux's script(1) is not installed");
+
     QTemporaryDir bin;
     QVERIFY(bin.isValid());
 
