@@ -12,7 +12,7 @@
 %global debug_package %{nil}
 
 Name:           hururebase
-Version:        0.1.2
+Version:        0.1.3
 Release:        1%{?dist}
 Summary:        Plan and run hurubase rebases in a window
 
@@ -75,6 +75,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/hururebase.desktop
 %{_datadir}/applications/hururebase.desktop
 
 %changelog
+* Thu Dec 03 2026 wegweg7979 <diode-crumb-0h@icloud.com> - 0.1.3-1
+- The binary reads its version from the spec, so `--version` and the package can no longer disagree.
 * Thu Dec 03 2026 wegweg7979 <diode-crumb-0h@icloud.com> - 0.1.2-1
 - script(1) is a runtime requirement and a build requirement: the pty is what makes
   hurubase's prompts answerable in the window, and a minimal mock buildroot does not

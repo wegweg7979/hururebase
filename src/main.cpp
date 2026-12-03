@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
         if (options.help)
             printHelp();
         else
-            QTextStream(stdout) << "hururebase 0.1.0\n";
+            QTextStream(stdout) << "hururebase " << HURUREBASE_VERSION << "\n";
         return 0;
     }
 
@@ -144,7 +144,7 @@ int main(int argc, char *argv[])
 
     QGuiApplication app(argc, argv);
     QGuiApplication::setApplicationName(QStringLiteral("hururebase"));
-    QGuiApplication::setApplicationVersion(QStringLiteral("0.1.0"));
+    QGuiApplication::setApplicationVersion(QStringLiteral(HURUREBASE_VERSION));
     app.setDesktopFileName(QStringLiteral("hururebase"));
 
     Theme theme;
