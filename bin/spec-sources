@@ -1,0 +1,29 @@
+#!/bin/sh
+# Rewrites rpm/hururebase.spec.sources with the sha256 of the release tarball that
+# the spec's Source0 points at. Run after the tag is pushed; COPR verifies the
+# hash, so a stale one fails the build rather than shipping the wrong tree.
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+SPEC="$ROOT/rpm/hururebase.spec"
+
+VERSION="$(sed -n 's/^Version:[[:space:]]*//p' "$SPEC" | head -1)"
+if [ -z "$VERSION" ]; then
+    echo "spec-sources: no Version: line in $SPEC" >&2
+    exit 1
+fi
+
+URL="https://github.com/wegweg7979/hururebase/archive/refs/tags/v$VERSION/hururebase-$VERSION.tar.gz"
+TARBALL="hururebase-$VERSION.tar.gz"
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+echo "spec-sources: fetching $URL"
+curl -sSfL "$URL" -o "$TMP/$TARBALL"
+tar -tzf "$TMP/$TARBALL" "hururebase-$VERSION/bin/spec-sources" >/dev/null
+
+HASH="$(sha256sum "$TMP/$TARBALL" | cut -d' ' -f1)"
+printf '%s  %s\n' "$HASH" "$TARBALL" > "$ROOT/rpm/hururebase.spec.sources"
+echo "spec-sources: wrote $ROOT/rpm/hururebase.spec.sources"
+cat "$ROOT/rpm/hururebase.spec.sources"

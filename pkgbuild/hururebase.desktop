@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=huru rebase
+GenericName=Rebase to another image
+Comment=Plan and run hurubase: move this machine to another bootc image
+Exec=/usr/bin/hururebase
+Icon=hururebase
+Terminal=false
+Categories=System;
+StartupWMClass=hururebase
+Keywords=hurunagus;hurubase;rebase;bootc;ostree;rpm-ostree;

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#449dab"/>
+  <!-- Same icon shape as the other huru apps (rounded square, dark glyph on one
+       accent colour). Two arrows swapping places: rebasing is moving the machine
+       onto a different base image, in either direction. Cyan, because this is the
+       app you open deliberately rather than one that calls for attention. -->
+  <path d="M13 24 H44" fill="none" stroke="#16161e" stroke-width="5.5" stroke-linecap="butt"/>
+  <path d="M37.5 16.5 L47 24 L37.5 31.5 Z" fill="#16161e"/>
+  <path d="M51 40 H20" fill="none" stroke="#16161e" stroke-width="5.5" stroke-linecap="butt"/>
+  <path d="M26.5 32.5 L17 40 L26.5 47.5 Z" fill="#16161e"/>
+</svg>
