@@ -42,3 +42,7 @@ enable_testing()
 add_executable(hururebase_tests tests/hururebase_tests.cpp)
 target_link_libraries(hururebase_tests PRIVATE hururebase_core Qt6::Test)
 add_test(NAME hururebase_tests COMMAND hururebase_tests)
+# Headless by property, not by whoever runs it: mock has no platform plugin, so an
+# unset QT_QPA_PLATFORM aborts the test binary with no useful message. This is what
+# makes %ctest in the spec a real gate.
+set_tests_properties(hururebase_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

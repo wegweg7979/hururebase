@@ -12,7 +12,7 @@
 %global debug_package %{nil}
 
 Name:           hururebase
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Plan and run hurubase rebases in a window
 
@@ -71,6 +71,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/hururebase.desktop
 %{_datadir}/applications/hururebase.desktop
 
 %changelog
+* Thu Dec 03 2026 wegweg7979 <diode-crumb-0h@icloud.com> - 0.1.1-1
+- The test binary is headless by ctest property (QT_QPA_PLATFORM=offscreen), not by
+  whoever runs it. Without that, %check aborted in mock where no platform plugin
+  exists, and the first COPR build failed at the last step for a reason that had
+  nothing to do with the code.
 * Thu Dec 03 2026 wegweg7979 <diode-crumb-0h@icloud.com> - 0.1.0-1
 - First release: the plan is hurubase's own `--check` output, parsed into
   sections with its severity, so nothing here can disagree with the tool that
