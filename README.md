@@ -65,6 +65,13 @@ box on, is a rebase half-finished, and is sudo passwordless here".
 ## Install
 
 ```sh
+sudo dnf copr enable wegweg7979/hururebase
+sudo dnf install hururebase
+```
+
+From source:
+
+```sh
 bin/build          # cmake + make into build/hururebase
 bin/test           # offscreen Qt Test: parsers, ref validation, a real pty prompt round-trip
 ```
